@@ -19,7 +19,7 @@
         "php": ">=8.2",
         "ext-openssl": "*",
         "symfony/http-client": "^6.4|^7.0",
-        "symfony/notifier": "^6.4|^7.0",
+        "symfony/notifier": "^7.2",
         "google/apiclient": "^2.0@dev"
     },
     "autoload": {
