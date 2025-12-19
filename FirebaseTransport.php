@@ -39,8 +39,8 @@ final class FirebaseTransport extends AbstractTransport
 
     public function __construct(
         #[\SensitiveParameter] array $credentials,
-        HttpClientInterface $client = null,
-        EventDispatcherInterface $dispatcher = null,
+        ?HttpClientInterface $client = null,
+        ?EventDispatcherInterface $dispatcher = null,
         private AdapterInterface $cache = new FilesystemAdapter(),
     )
     {
