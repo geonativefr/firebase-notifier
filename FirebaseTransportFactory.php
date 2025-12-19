@@ -29,7 +29,7 @@ final class FirebaseTransportFactory extends AbstractTransportFactory
         }
 
         $credentials = [
-            'client_email' => sprintf('%s@%s', $dsn->getUser(), $dsn->getHost()),
+            'client_email' => \sprintf('%s@%s', $dsn->getUser(), $dsn->getHost()),
             ...$dsn->getOptions()
         ];
 
