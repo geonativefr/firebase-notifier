@@ -39,8 +39,8 @@ final class FirebaseTransport extends AbstractTransport
 
     public function __construct(
         #[\SensitiveParameter] array $credentials,
-        HttpClientInterface $client = null,
-        EventDispatcherInterface $dispatcher = null,
+        ?HttpClientInterface $client = null,
+        ?EventDispatcherInterface $dispatcher = null,
         private AdapterInterface $cache = new FilesystemAdapter(),
     )
     {
@@ -53,7 +53,7 @@ final class FirebaseTransport extends AbstractTransport
 
     public function __toString(): string
     {
-        return sprintf('firebase://%s', $this->getEndpoint());
+        return \sprintf('firebase://%s', $this->getEndpoint());
     }
 
     public function supports(MessageInterface $message): bool
@@ -67,12 +67,12 @@ final class FirebaseTransport extends AbstractTransport
             throw new UnsupportedMessageTypeException(__CLASS__, ChatMessage::class, $message);
         }
 
-        $endpoint = sprintf('https://%s', $this->getEndpoint());
+        $endpoint = \sprintf('https://%s', $this->getEndpoint());
 
         // Generate Options
         $options = $message->getOptions()?->toArray() ?? [];
         if (!isset($options['token']) && !isset($options['topic'])) {
-            throw new InvalidArgumentException(sprintf('The "%s" transport required the "token" or "topic" option to be set.', __CLASS__));
+            throw new InvalidArgumentException(\sprintf('The "%s" transport required the "token" or "topic" option to be set.', __CLASS__));
         }
         $options['notification']['body'] = $message->getSubject();
 
